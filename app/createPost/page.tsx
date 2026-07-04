@@ -81,9 +81,16 @@ export default function ArticleForm() {
 
     async function handleSaveArticle() {
         try {
-            await axios.post(`${MY_HOST}/saveArticle`, result);
+            const res = await axios.post(`${MY_HOST}/saveArticle`, result);
+            if (res.data.slug) {
+                window.open(`/bai-viet/${res.data.slug}`, "_blank");
+                setResult(null);
+            } else {
+                alert("Lưu thất bại!")
+            }
         } catch (error) {
             console.error("Error saving article:", error);
+            alert("Lưu thất bại!")
         }
     }
 
